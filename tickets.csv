@@ -1,0 +1,121 @@
+Ticket ID,Category,Issue,Priority,Opened At,Resolved At,SLA Hours
+1,Product,Page error,High,2026-11-01 08:00:00,,8
+2,Account,MFA setup,High,2026-11-01 13:00:00,2026-11-01 23:00:00,8
+3,Integration,API timeout,Low,2026-11-01 18:00:00,2026-11-04 09:30:00,48
+4,Account,MFA setup,Low,2026-11-01 23:00:00,2026-11-04 06:00:00,48
+5,Account,Account locked,Urgent,2026-11-02 04:00:00,2026-11-02 08:30:00,4
+6,Product,Sync delayed,Medium,2026-11-02 09:00:00,2026-11-02 15:00:00,24
+7,Product,Export failed,High,2026-11-02 14:00:00,2026-11-02 18:30:00,8
+8,Account,Password reset,High,2026-11-02 19:00:00,2026-11-03 05:00:00,8
+9,Integration,API timeout,Medium,2026-11-03 00:00:00,,24
+10,Billing,Invoice mismatch,High,2026-11-03 05:00:00,2026-11-03 09:30:00,8
+11,Product,Sync delayed,Low,2026-11-03 10:00:00,2026-11-05 02:00:00,48
+12,Product,Sync delayed,High,2026-11-03 15:00:00,,8
+13,Account,MFA setup,High,2026-11-03 20:00:00,2026-11-04 01:30:00,8
+14,Billing,Invoice mismatch,Medium,2026-11-04 01:00:00,2026-11-04 12:30:00,24
+15,Billing,Invoice mismatch,High,2026-11-04 06:00:00,,8
+16,Integration,Webhook retry,Low,2026-11-04 11:00:00,2026-11-05 23:30:00,48
+17,Account,Account locked,Low,2026-11-04 16:00:00,2026-11-07 04:00:00,48
+18,Billing,Invoice mismatch,Low,2026-11-04 21:00:00,2026-11-07 10:30:00,48
+19,Billing,Invoice mismatch,Urgent,2026-11-05 02:00:00,2026-11-05 07:00:00,4
+20,Account,Password reset,Urgent,2026-11-05 07:00:00,2026-11-05 11:30:00,4
+21,Product,Page error,Medium,2026-11-05 12:00:00,2026-11-06 06:00:00,24
+22,Billing,Refund status,Urgent,2026-11-05 17:00:00,,4
+23,Billing,Invoice mismatch,High,2026-11-05 22:00:00,2026-11-06 08:30:00,8
+24,Integration,API timeout,Low,2026-11-06 03:00:00,2026-11-06 19:00:00,48
+25,Account,Password reset,High,2026-11-06 08:00:00,2026-11-06 19:30:00,8
+26,Product,Export failed,Medium,2026-11-06 13:00:00,,24
+27,Account,Password reset,Urgent,2026-11-06 18:00:00,2026-11-06 22:00:00,4
+28,Billing,Invoice mismatch,Low,2026-11-06 23:00:00,2026-11-08 12:00:00,48
+29,Integration,Webhook retry,High,2026-11-07 04:00:00,2026-11-07 09:00:00,8
+30,Account,Password reset,Medium,2026-11-07 09:00:00,2026-11-07 21:30:00,24
+31,Account,MFA setup,High,2026-11-07 14:00:00,2026-11-07 16:30:00,8
+32,Product,Sync delayed,High,2026-11-07 19:00:00,2026-11-08 06:00:00,8
+33,Account,Password reset,Low,2026-11-08 00:00:00,2026-11-09 21:00:00,48
+34,Billing,Refund status,Urgent,2026-11-08 05:00:00,,4
+35,Account,Account locked,Urgent,2026-11-08 10:00:00,2026-11-08 12:00:00,4
+36,Product,Sync delayed,High,2026-11-08 15:00:00,2026-11-09 02:00:00,8
+37,Account,Password reset,Medium,2026-11-08 20:00:00,2026-11-10 06:00:00,24
+38,Product,Sync delayed,High,2026-11-09 01:00:00,2026-11-09 06:00:00,8
+39,Product,Page error,Low,2026-11-09 06:00:00,,48
+40,Billing,Refund status,Medium,2026-11-09 11:00:00,2026-11-10 21:30:00,24
+41,Billing,Invoice mismatch,High,2026-11-09 16:00:00,2026-11-09 23:00:00,8
+42,Integration,API timeout,Urgent,2026-11-09 21:00:00,2026-11-10 00:30:00,4
+43,Account,MFA setup,High,2026-11-10 02:00:00,2026-11-10 07:00:00,8
+44,Product,Sync delayed,High,2026-11-10 07:00:00,2026-11-10 14:00:00,8
+45,Product,Export failed,Low,2026-11-10 12:00:00,2026-11-11 14:00:00,48
+46,Account,MFA setup,Low,2026-11-10 17:00:00,2026-11-12 16:00:00,48
+47,Account,Password reset,Urgent,2026-11-10 22:00:00,2026-11-11 00:00:00,4
+48,Integration,Webhook retry,High,2026-11-11 03:00:00,2026-11-11 14:00:00,8
+49,Integration,API timeout,Urgent,2026-11-11 08:00:00,2026-11-11 12:00:00,4
+50,Billing,Payment failed,High,2026-11-11 13:00:00,2026-11-12 00:30:00,8
+51,Account,Password reset,Medium,2026-11-11 18:00:00,2026-11-13 05:00:00,24
+52,Billing,Invoice mismatch,Medium,2026-11-11 23:00:00,2026-11-12 12:30:00,24
+53,Product,Sync delayed,High,2026-11-12 04:00:00,,8
+54,Product,Page error,Medium,2026-11-12 09:00:00,,24
+55,Account,MFA setup,High,2026-11-12 14:00:00,2026-11-12 23:00:00,8
+56,Product,Page error,High,2026-11-12 19:00:00,2026-11-12 22:00:00,8
+57,Integration,Webhook retry,Urgent,2026-11-13 00:00:00,,4
+58,Product,Export failed,High,2026-11-13 05:00:00,,8
+59,Billing,Refund status,Medium,2026-11-13 10:00:00,2026-11-14 20:30:00,24
+60,Account,Password reset,Medium,2026-11-13 15:00:00,2026-11-14 08:30:00,24
+61,Product,Sync delayed,Urgent,2026-11-13 20:00:00,2026-11-13 22:00:00,4
+62,Account,MFA setup,Low,2026-11-14 01:00:00,,48
+63,Integration,API timeout,Medium,2026-11-14 06:00:00,2026-11-15 07:30:00,24
+64,Integration,API timeout,Urgent,2026-11-14 11:00:00,2026-11-14 16:00:00,4
+65,Account,Password reset,Urgent,2026-11-14 16:00:00,2026-11-14 21:30:00,4
+66,Billing,Invoice mismatch,High,2026-11-14 21:00:00,2026-11-15 05:00:00,8
+67,Account,Password reset,Medium,2026-11-15 02:00:00,2026-11-16 13:30:00,24
+68,Billing,Refund status,Medium,2026-11-15 07:00:00,2026-11-15 22:30:00,24
+69,Product,Export failed,High,2026-11-15 12:00:00,2026-11-15 23:00:00,8
+70,Product,Export failed,Low,2026-11-15 17:00:00,2026-11-16 01:00:00,48
+71,Account,MFA setup,Low,2026-11-15 22:00:00,,48
+72,Account,MFA setup,Medium,2026-11-16 03:00:00,,24
+73,Integration,Webhook retry,Medium,2026-11-16 08:00:00,2026-11-16 15:30:00,24
+74,Billing,Payment failed,Medium,2026-11-16 13:00:00,2026-11-17 14:00:00,24
+75,Account,Account locked,High,2026-11-16 18:00:00,2026-11-17 05:30:00,8
+76,Product,Page error,Low,2026-11-16 23:00:00,2026-11-18 08:30:00,48
+77,Account,Password reset,Urgent,2026-11-17 04:00:00,2026-11-17 06:30:00,4
+78,Account,Password reset,Medium,2026-11-17 09:00:00,2026-11-17 17:00:00,24
+79,Integration,Webhook retry,High,2026-11-17 14:00:00,2026-11-17 23:30:00,8
+80,Account,Password reset,Medium,2026-11-17 19:00:00,2026-11-18 19:30:00,24
+81,Account,Account locked,High,2026-11-18 00:00:00,2026-11-18 08:30:00,8
+82,Billing,Payment failed,Low,2026-11-18 05:00:00,2026-11-19 04:00:00,48
+83,Account,Password reset,Medium,2026-11-18 10:00:00,2026-11-19 11:30:00,24
+84,Integration,Token expired,Low,2026-11-18 15:00:00,,48
+85,Integration,API timeout,High,2026-11-18 20:00:00,2026-11-19 07:00:00,8
+86,Account,Password reset,Medium,2026-11-19 01:00:00,2026-11-19 16:00:00,24
+87,Account,Password reset,High,2026-11-19 06:00:00,2026-11-19 11:00:00,8
+88,Billing,Invoice mismatch,Medium,2026-11-19 11:00:00,,24
+89,Billing,Invoice mismatch,Medium,2026-11-19 16:00:00,,24
+90,Product,Export failed,Urgent,2026-11-19 21:00:00,2026-11-19 22:30:00,4
+91,Account,Account locked,Urgent,2026-11-20 02:00:00,2026-11-20 06:30:00,4
+92,Account,Password reset,High,2026-11-20 07:00:00,2026-11-20 09:00:00,8
+93,Integration,API timeout,Low,2026-11-20 12:00:00,2026-11-23 02:30:00,48
+94,Billing,Invoice mismatch,Urgent,2026-11-20 17:00:00,,4
+95,Billing,Refund status,Low,2026-11-20 22:00:00,,48
+96,Product,Page error,Medium,2026-11-21 03:00:00,2026-11-21 15:00:00,24
+97,Account,MFA setup,Low,2026-11-21 08:00:00,2026-11-24 04:30:00,48
+98,Billing,Invoice mismatch,Urgent,2026-11-21 13:00:00,2026-11-21 13:30:00,4
+99,Product,Sync delayed,High,2026-11-21 18:00:00,2026-11-22 03:00:00,8
+100,Integration,API timeout,High,2026-11-21 23:00:00,2026-11-22 00:30:00,8
+101,Account,MFA setup,Medium,2026-11-22 04:00:00,2026-11-23 05:00:00,24
+102,Account,Password reset,Urgent,2026-11-22 09:00:00,,4
+103,Billing,Payment failed,Urgent,2026-11-22 14:00:00,2026-11-22 16:30:00,4
+104,Integration,API timeout,High,2026-11-22 19:00:00,,8
+105,Account,MFA setup,Medium,2026-11-27 08:00:00,,24
+106,Integration,API timeout,High,2026-11-23 05:00:00,2026-11-23 08:30:00,8
+107,Product,Export failed,Low,2026-11-23 10:00:00,2026-11-25 12:30:00,48
+108,Billing,Payment failed,Low,2026-11-23 15:00:00,2026-11-26 13:00:00,48
+109,Integration,API timeout,Medium,2026-11-23 20:00:00,2026-11-24 14:30:00,24
+110,Billing,Invoice mismatch,High,2026-11-24 01:00:00,2026-11-24 06:30:00,8
+111,Billing,Payment failed,Medium,2026-11-24 06:00:00,2026-11-24 20:00:00,24
+112,Product,Export failed,High,2026-11-24 11:00:00,2026-11-24 17:00:00,8
+113,Product,Export failed,Medium,2026-11-24 16:00:00,2026-11-24 22:30:00,24
+114,Product,Export failed,High,2026-11-24 21:00:00,2026-11-25 02:00:00,8
+115,Billing,Refund status,Medium,2026-11-25 02:00:00,2026-11-25 08:00:00,24
+116,Integration,Webhook retry,High,2026-11-25 07:00:00,2026-11-25 08:30:00,8
+117,Billing,Invoice mismatch,Urgent,2026-11-25 12:00:00,2026-11-25 13:30:00,4
+118,Billing,Payment failed,High,2026-11-27 06:00:00,,8
+119,Account,MFA setup,Medium,2026-11-25 22:00:00,2026-11-26 19:00:00,24
+120,Billing,Invoice mismatch,Medium,2026-11-26 03:00:00,2026-11-27 09:00:00,24

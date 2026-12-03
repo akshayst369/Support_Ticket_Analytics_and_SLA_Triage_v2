@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Support Ticket Analytics</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 20px; background: #eef3f7; color: #15273b; font: 15px system-ui, sans-serif; }
+main { max-width: 1100px; margin: auto; }
+h1 { font-size: clamp(25px, 4vw, 36px); margin: 0 0 8px; line-height: 1.15; }
+h2 { font-size: 17px; margin: 0 0 16px; }
+p { margin: 0; }
+.subtitle, small, label { color: #486075; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 16px; }
+label { display: grid; gap: 4px; font-size: 13px; }
+select, button { border: 1px solid #a9bacb; border-radius: 6px; padding: 8px 12px; background: white; color: #15273b; font: inherit; }
+:focus-visible { outline: 3px solid #087970; outline-offset: 3px; }
+button { align-self: end; cursor: pointer; }
+.metrics, .panels { display: grid; gap: 14px; }
+.metrics { grid-template-columns: repeat(4, 1fr); margin-bottom: 14px; }
+.panels { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+article { padding: 17px; background: white; border: 1px solid #d7e2eb; border-radius: 10px; }
+.metric { display: block; font-size: 30px; font-weight: 700; margin: 5px 0; }
+.bar-row { display: grid; grid-template-columns: minmax(78px, 105px) 1fr 60px; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px; }
+.track { height: 9px; background: #e8eef4; border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; background: #087970; border-radius: inherit; }
+.breached { background: #b84928; }
+.open { background: #607b96; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+summary { cursor: pointer; font-weight: 700; }
+.explorer { margin-top: 14px; }
+.explorer-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 12px; }
+.explorer table { min-width: 750px; }
+.table-scroll { overflow-x: auto; }
+th, td { overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 5px 0; border-bottom: 1px solid #e5edf4; }
+th:last-child, td:last-child { text-align: right; }
+.queue { margin: 0 0 14px; }
+.queue-scroll { max-height: 280px; overflow: auto; margin-top: 12px; }
+.queue table { min-width: 640px; }
+.queue th { position: sticky; top: 0; background: white; }
+.queue th, .queue td { padding: 8px; }
+.queue-summary { margin-top: 8px; font-weight: 600; }
+.overdue-text { color: #a03126; }
+.due-soon-text { color: #866000; }
+@media (max-width: 700px) { .metrics { grid-template-columns: repeat(2, 1fr); } .panels { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Customer Support Ticket Analytics</h1>
+<p class="subtitle">Synthetic support data · November 2026</p>
+<div class="filters">
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<label>Priority<select id="priority"><option value="">All priorities</option></select></label>
+<button type="button" id="reset">Reset filters</button>
+</div>
+<section class="metrics" aria-label="Key metrics" aria-live="polite">
+<article>Ticket volume<strong class="metric" id="volume"></strong><small>Tickets in selection</small></article>
+<article>Resolution rate<strong class="metric" id="rate"></strong><small id="resolved"></small></article>
+<article>Average resolution<strong class="metric" id="average"></strong><small>Resolved tickets only</small></article>
+<article>SLA compliance<strong class="metric" id="compliance"></strong><small id="met"></small></article>
+</section>
+<article class="queue" aria-labelledby="queue-title">
+<h2 id="queue-title">Open ticket SLA triage</h2>
+<p class="subtitle">Snapshot __SNAPSHOT__ · Deadline = opening time + SLA target. Due soon means 4 hours or less.</p>
+<p class="queue-summary" id="queue-summary" aria-live="polite"></p>
+<div class="queue-scroll" tabindex="0" aria-label="Scrollable triage queue">
+<table>
+<thead><tr><th>Ticket</th><th>Issue</th><th>Category</th><th>Priority</th><th>SLA status</th><th>Time left / overdue</th></tr></thead>
+<tbody id="queue-body"></tbody>
+</table>
+</div>
+</article>
+<section class="panels" aria-label="Ticket breakdowns">
+<article><h2>Tickets by category</h2><div id="categories"></div></article>
+<article><h2>Average resolution by category</h2><div id="duration"></div></article>
+<article><h2>SLA outcomes and open tickets</h2><div id="outcomes"></div></article>
+<article><h2>Top recurring issues</h2><p class="subtitle">Breach rate and average use resolved tickets.</p>
+<div class="table-scroll"><table><thead><tr><th>Issue</th><th>Tickets</th><th>Breached / resolved</th><th>Avg. resolution</th></tr></thead><tbody id="issues"></tbody></table></div></article>
+</section>
+<article class="queue explorer">
+<details>
+<summary>Ticket Explorer</summary>
+<div class="explorer-tools">
+<label>SLA outcome<select id="outcome"><option value="">All outcomes</option><option>Met</option><option>Breached</option><option>Open</option></select></label>
+<p id="explorer-count" class="subtitle" aria-live="polite"></p>
+</div>
+<div class="queue-scroll" tabindex="0" aria-label="Scrollable ticket explorer">
+<table><thead><tr><th>Ticket</th><th>Issue</th><th>Category</th><th>Priority</th><th>Opened (UTC)</th><th>Resolution time</th><th>SLA target</th><th>Outcome</th></tr></thead>
+<tbody id="explorer-body"></tbody></table>
+</div>
+</details>
+</article>
+</main>
+<script>
+const tickets = __TICKETS_JSON__;
+const byId = id => document.getElementById(id);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, character =>
+    ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
+const categories = [...new Set(tickets.map(ticket => ticket.category))].sort();
+const knownPriorities = ['Urgent', 'High', 'Medium', 'Low'];
+const priorities = [...new Set([...knownPriorities, ...tickets.map(ticket => ticket.priority)])];
+categories.forEach(value => byId('category').add(new Option(value)));
+priorities.forEach(value => byId('priority').add(new Option(value)));
+const percent = (count, total) => total ? (100 * count / total).toFixed(1) + '%' : '—';
+const hours = value => value === null ? '—' : value.toFixed(1) + ' h';
+const mean = rows => rows.length ? rows.reduce((sum, row) => sum + row.hours, 0) / rows.length : null;
+
+function summarize(rows) {
+    const resolved = rows.filter(ticket => ticket.hours !== null);
+    const met = resolved.filter(ticket => ticket.outcome === 'Met').length;
+    const categoryStats = categories.map(category => {
+        const matches = rows.filter(ticket => ticket.category === category);
+        return [category, matches.length, mean(matches.filter(ticket => ticket.hours !== null))];
+    });
+    const groupedIssues = new Map();
+    rows.forEach(ticket => {
+        if (!groupedIssues.has(ticket.issue)) groupedIssues.set(ticket.issue, []);
+        groupedIssues.get(ticket.issue).push(ticket);
+    });
+    const issues = [...groupedIssues].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    return {resolved: resolved.length, met, average: mean(resolved), categoryStats, issues};
+}
+
+function bars(id, rows, format = value => value) {
+    const maximum = Math.max(1, ...rows.map(([, value]) => value ?? 0));
+    byId(id).innerHTML = rows.map(([label, value, style = '']) =>
+        `<div class="bar-row"><span>${escapeHtml(label)}</span><div class="track" aria-hidden="true"><div class="fill ${style}" style="width:${100 * (value ?? 0) / maximum}%"></div></div><span class="number">${format(value)}</span></div>`
+    ).join('');
+}
+
+const dueSoonSeconds = 4 * 60 * 60;
+
+function renderQueue(rows) {
+    const queue = rows.filter(ticket => ticket.outcome === 'Open').sort((a, b) =>
+        a.seconds_remaining - b.seconds_remaining
+        || priorities.indexOf(a.priority) - priorities.indexOf(b.priority)
+        || a.id - b.id);
+    const overdue = queue.filter(ticket => ticket.seconds_remaining < 0).length;
+    const dueSoon = queue.filter(ticket => ticket.seconds_remaining >= 0 && ticket.seconds_remaining <= dueSoonSeconds).length;
+    byId('queue-summary').textContent = `${queue.length} open · ${overdue} overdue · ${dueSoon} due soon`;
+    byId('queue-body').innerHTML = queue.map(ticket => {
+        const seconds = ticket.seconds_remaining;
+        const state = seconds < 0 ? 'Overdue' : seconds <= dueSoonSeconds ? 'Due soon' : 'On track';
+        const className = seconds < 0 ? 'overdue-text' : seconds <= dueSoonSeconds ? 'due-soon-text' : '';
+        const minutes = Math.ceil(Math.abs(seconds) / 60);
+        const days = Math.floor(minutes / 1440);
+        const remainingHours = Math.floor(minutes % 1440 / 60);
+        const duration = days ? `${days}d ${remainingHours}h` : `${remainingHours}h ${minutes % 60}m`;
+        const deadline = seconds === 0 ? 'Due now' : `${duration} ${seconds < 0 ? 'overdue' : 'left'}`;
+        return `<tr><td>#${ticket.id}</td><td>${escapeHtml(ticket.issue)}</td><td>${escapeHtml(ticket.category)}</td><td>${escapeHtml(ticket.priority)}</td><td class="${className}">${state}</td><td>${deadline}</td></tr>`;
+    }).join('') || '<tr><td colspan="6">No open tickets match these filters.</td></tr>';
+}
+
+function render() {
+    const category = byId('category').value;
+    const priority = byId('priority').value;
+    const rows = tickets.filter(ticket => (!category || category === ticket.category)
+        && (!priority || priority === ticket.priority));
+    const {resolved, met, average, categoryStats, issues} = summarize(rows);
+    renderQueue(rows);
+    renderExplorer(rows);
+    byId('volume').textContent = rows.length;
+    byId('rate').textContent = percent(resolved, rows.length);
+    byId('resolved').textContent = `${resolved} resolved · ${rows.length - resolved} open`;
+    byId('average').textContent = hours(average);
+    byId('compliance').textContent = percent(met, resolved);
+    byId('met').textContent = `${met} of ${resolved} resolved tickets met SLA`;
+    bars('categories', categoryStats.map(([name, count]) => [name, count]));
+    bars('duration', categoryStats.map(([name, , average]) => [name, average]), hours);
+    bars('outcomes', [['Met', met], ['Breached', resolved - met, 'breached'], ['Open', rows.length - resolved, 'open']]);
+    byId('issues').innerHTML = issues.slice(0, 5).map(([issue, matches]) => {
+        const closed = matches.filter(ticket => ticket.hours !== null);
+        const breached = closed.filter(ticket => ticket.outcome === 'Breached').length;
+        const breachRate = closed.length ? `${breached} of ${closed.length} (${percent(breached, closed.length)})` : '—';
+        return `<tr><td>${escapeHtml(issue)}</td><td>${matches.length}</td><td>${breachRate}</td><td>${hours(mean(closed))}</td></tr>`;
+    }).join('') || '<tr><td colspan="4">No matching tickets</td></tr>';
+}
+
+function renderExplorer(rows) {
+    const outcome = byId('outcome').value;
+    const matches = rows.filter(ticket => !outcome || ticket.outcome === outcome);
+    byId('explorer-count').textContent = `${matches.length} of ${rows.length} tickets`;
+    byId('explorer-body').innerHTML = matches.map(ticket => `<tr><td>#${ticket.id}</td><td>${escapeHtml(ticket.issue)}</td><td>${escapeHtml(ticket.category)}</td><td>${escapeHtml(ticket.priority)}</td><td>${escapeHtml(ticket.opened_at.slice(0, 16))}</td><td>${hours(ticket.hours)}</td><td>${ticket.sla_hours} h</td><td>${ticket.outcome}</td></tr>`
+    ).join('') || '<tr><td colspan="8">No tickets match these filters.</td></tr>';
+}
+
+const filters = ['category', 'priority', 'outcome'];
+for (const filter of filters) byId(filter).addEventListener('change', render);
+byId('reset').addEventListener('click', () => {
+    for (const filter of filters) byId(filter).value = '';
+    render();
+});
+render();
+</script>
+</body>
+</html>
