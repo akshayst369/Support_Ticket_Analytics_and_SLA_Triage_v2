@@ -8,12 +8,6 @@ To rebuild after editing the sample data, run `python3 build_dashboard.py` from 
 
 The sample uses elapsed hours. Resolved tickets at or below the priority-specific SLA target count as met. Open tickets are included in ticket volume and the outcome breakdown. Average resolution time and SLA compliance use resolved tickets only.
 
-## Interview demo
-
-1. Show the baseline of 120 tickets, 80.0% resolved, 17.0 hours average resolution, and 58.3% SLA compliance.
-2. Filter by High priority and show which categories and issues appear.
-3. Reset the filters and point out that password resets are the most frequent issue, at 20 tickets.
-
 ## SLA triage
 
 The queue shows open tickets at the fixed demo snapshot of **27 November 2026, 10:00 UTC**, ordered by earliest SLA deadline. The deadline is the opening time plus the priority SLA target. Past deadlines are overdue. Deadlines from now through the next four hours are due soon. Category and Priority filter the queue and the analytics together.
